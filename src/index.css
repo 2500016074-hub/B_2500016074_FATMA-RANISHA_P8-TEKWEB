@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f4f6f0;
+  background-image:
+    radial-gradient(at 15% 12%, rgba(132, 169, 140, 0.28) 0px, transparent 52%),
+    radial-gradient(at 88% 15%, rgba(217, 226, 203, 0.55) 0px, transparent 50%),
+    radial-gradient(at 50% 92%, rgba(101, 147, 111, 0.18) 0px, transparent 55%);
+  color: #1c2820;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes itemPopBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popup-container {
+  animation: cardPopIn 0.55s var(--ease-pop) both;
+}
+
+.todo-item-pop {
+  animation: itemPopBounce 0.4s var(--ease-pop) both;
+}
+
+.todo-input:focus {
+  border-color: #4a7c59 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.16) !important;
+}
+
+.btn-primary {
+  transition: transform 0.28s var(--ease-pop), filter 0.2s ease, box-shadow 0.28s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -6px rgba(58, 90, 64, 0.42) !important;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
